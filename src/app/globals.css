@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — TGPRB Exam Tutor
+   Skills applied: high-end-visual-design + stitch-design-taste
+                  + design-taste-frontend
+
+   Archetype: Editorial Luxury (warm paper, ink, cartographic)
+   VARIANCE: 6  |  MOTION: 5  |  DENSITY: 6
+   Palette: Parchment + Saffron Amber + Forest Green
+   Fonts: Merriweather (display) + Outfit (body) + JetBrains Mono
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ─── Surfaces ─── */
+    --bg:          #faf7f1;
+    --bg-alt:      #f2ead8;
+    --bg-card:     #ffffff;
+    --bg-card-alt: #fdf9f3;
+
+    /* ─── Borders ─── */
+    --border:        #e2d8c4;
+    --border-soft:   rgba(226,216,196,0.6);
+    --border-inner:  rgba(255,255,255,0.7);
+
+    /* ─── Text ─── */
+    --text-primary:   #1a1108;
+    --text-secondary: #4a3e2d;
+    --text-muted:     #7b6a50;
+    --text-xmuted:    #a0917c;
+
+    /* ─── Amber accent — saffron ─── */
+    --amber:       #d97706;
+    --amber-dk:    #b45309;
+    --amber-lt:    #fef3c7;
+    --amber-bg:    #fffbeb;
+    --amber-glow:  rgba(217,119,6,0.15);
+
+    /* ─── Green accent — forest ─── */
+    --green:       #2d6a4f;
+    --green-lt:    #d1fae5;
+    --green-dk:    #1b4332;
+    --green-bg:    #ecfdf5;
+
+    /* ─── Blue — institutional ─── */
+    --blue:        #1d4ed8;
+    --blue-lt:     #dbeafe;
+    --blue-bg:     #eff6ff;
+
+    /* ─── Semantic ─── */
+    --red:         #dc2626;
+    --red-lt:      #fee2e2;
+
+    /* ─── Shadows (tinted to bg hue) ─── */
+    --shadow-sm:   0 1px 4px rgba(26,17,8,0.06), 0 1px 2px rgba(26,17,8,0.04);
+    --shadow-card: 0 4px 20px rgba(26,17,8,0.08), 0 1px 4px rgba(26,17,8,0.05);
+    --shadow-lift: 0 12px 40px rgba(26,17,8,0.12), 0 4px 12px rgba(26,17,8,0.07);
+    --shadow-float:0 20px 60px -10px rgba(26,17,8,0.18), 0 8px 24px rgba(26,17,8,0.08);
+
+    /* ─── Radii — one consistent scale ─── */
+    --r-xs:  6px;
+    --r-sm:  10px;
+    --r-md:  16px;
+    --r-lg:  24px;
+    --r-xl:  32px;
+
+    /* ─── Motion — cubic-bezier, never linear ─── */
+    --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --dur-fast:    180ms;
+    --dur-base:    280ms;
+    --dur-slow:    500ms;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body, 'Outfit', system-ui, sans-serif);
+    line-height: 1.6;
+  }
+
+  /* GPU-safe: only transform + opacity animated */
+  * { will-change: auto; }
+}
+
+/* ─── Double-Bezel (Doppelrand) card ─── */
+.dbl-bezel {
+  background: rgba(26,17,8,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  padding: 6px;
+}
+.dbl-bezel-inner {
+  background: var(--bg-card);
+  border-radius: calc(var(--r-xl) - 6px);
+  box-shadow: inset 0 1px 0 var(--border-inner);
+  overflow: hidden;
+}
+
+/* ─── Glass island (nav / floating elements) ─── */
+.glass-island {
+  background: rgba(250,247,241,0.82);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(226,216,196,0.6);
+  box-shadow: 0 4px 24px rgba(26,17,8,0.08), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* ─── Noise grain overlay (fixed, pointer-events-none) ─── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ─── Tag / Badge ─── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+.tag-amber { color: var(--amber-dk); background: var(--amber-bg); border-color: #fde68a; }
+.tag-green { color: var(--green-dk); background: var(--green-bg); border-color: #a7f3d0; }
+.tag-blue  { color: var(--blue);     background: var(--blue-bg);  border-color: #bfdbfe; }
+
+/* ─── Pill eyebrow ─── */
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber-dk);
+  background: var(--amber-bg);
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* ─── Section divider line ─── */
+.section-rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ─── Highlight block ─── */
+.hl-block {
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  border-left: 3px solid;
+}
+.hl-amber { background: var(--amber-bg); border-color: var(--amber); }
+.hl-green { background: var(--green-bg); border-color: var(--green); }
+.hl-blue  { background: var(--blue-bg);  border-color: var(--blue); }
+
+/* ─── Table base ─── */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.data-table thead th {
+  background: var(--bg-alt);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: rgba(242,234,216,0.45); }
+.data-table tbody tr:nth-child(even) td { background: rgba(242,234,216,0.22); }
+
+/* ─── Pulse dot ─── */
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+.pulse-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+/* ─── Stagger cascade animation (JS-driven via motion) ─── */
+.stagger-child { opacity: 0; transform: translateY(20px); }
+
+/* ─── Monospace data cells ─── */
+.mono { font-family: var(--font-mono, monospace); }
+.cell-em    { font-weight: 600; color: var(--text-primary); }
+.cell-amber { color: var(--amber-dk); font-weight: 600; }
+.cell-green { color: var(--green-dk); font-weight: 600; }
+.cell-blue  { color: var(--blue);     font-weight: 600; }
